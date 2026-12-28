@@ -1,0 +1,426 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Незаменимой 🤍</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(145deg, #fffaf7, #f8e9e9, #f5eeee);
+  font-family: Georgia, serif;
+  color: #806b70;
+  overflow-x: hidden;
+}
+
+.screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  padding: 25px 16px;
+  position: relative;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ПЕРВЫЙ ЭКРАН */
+
+.envelope-area {
+  perspective: 1000px;
+  animation: appear 1.5s ease;
+}
+
+.envelope {
+  position: relative;
+  width: min(320px, 85vw);
+  height: 205px;
+  background: #e9cfd1;
+  border-radius: 5px;
+  box-shadow: 0 15px 40px #bda3a355;
+  cursor: pointer;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  border-left: 160px solid #f1dfe0;
+  border-right: 160px solid #f1dfe0;
+  border-top: 120px solid transparent;
+  z-index: 3;
+}
+
+.flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 125px solid #dfbfc4;
+  transform-origin: top;
+  transition: transform 1.2s ease;
+  z-index: 4;
+}
+
+.envelope.open .flap {
+  transform: rotateX(180deg);
+}
+
+.envelope-text {
+  position: absolute;
+  top: 75px;
+  width: 100%;
+  text-align: center;
+  font-size: 23px;
+  color: #80636b;
+  z-index: 2;
+  letter-spacing: 1px;
+}
+
+.seal {
+  position: absolute;
+  top: 105px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: 39px;
+  height: 39px;
+  background: #fff3f1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #c58f9a;
+  font-size: 20px;
+}
+
+.hint {
+  margin-top: 45px;
+  font-size: 13px;
+  letter-spacing: 2px;
+  color: #a68d91;
+  animation: pulse 2s infinite;
+}
+
+/* ПИСЬМО */
+
+.paper {
+  width: min(440px, 94vw);
+  max-height: 77vh;
+  overflow-y: auto;
+  background: #fffdf9;
+  padding: 34px 25px;
+  border-radius: 3px 14px 3px 3px;
+  box-shadow: 0 12px 45px #a88e8e35;
+  position: relative;
+  transform-origin: top center;
+  animation: unfold 2s ease forwards;
+  line-height: 1.8;
+  font-size: 15px;
+  white-space: pre-line;
+}
+
+.paper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(225deg, #eadbd7 50%, #fffdf9 51%);
+  box-shadow: -2px 2px 5px #bba8a833;
+}
+
+.paper-title {
+  text-align: center;
+  font-size: 23px;
+  color: #b48b91;
+  margin-bottom: 25px;
+}
+
+.message {
+  color: #79666b;
+  font-size: 15px;
+}
+
+.signature {
+  text-align: center;
+  margin-top: 20px;
+  color: #b48b91;
+  font-size: 20px;
+}
+
+.next-button {
+  margin-top: 23px;
+  width: 49px;
+  height: 49px;
+  border: none;
+  border-radius: 50%;
+  background: #fff;
+  color: #c59ba4;
+  font-size: 23px;
+  cursor: pointer;
+  box-shadow: 0 0 12px #fff, 0 0 28px #e6bfc9, 0 0 45px #e6bfc966;
+  animation: glow 2s infinite;
+}
+
+/* ФИНАЛ */
+
+.gift {
+  width: 145px;
+  height: 125px;
+  position: relative;
+  margin-top: 40px;
+  cursor: pointer;
+}
+
+.gift-box {
+  position: absolute;
+  width: 145px;
+  height: 95px;
+  bottom: 0;
+  background: #e8c9cd;
+  border-radius: 4px;
+  box-shadow: 0 12px 25px #c39ca455;
+}
+
+.gift-box::before {
+  content: "";
+  position: absolute;
+  left: 62px;
+  height: 100%;
+  width: 20px;
+  background: #fff1ed;
+}
+
+.gift-lid {
+  position: absolute;
+  top: 0;
+  left: -9px;
+  width: 163px;
+  height: 35px;
+  background: #dcb3bc;
+  border-radius: 5px;
+  z-index: 2;
+}
+
+.gift-lid::after {
+  content: "♡";
+  position: absolute;
+  left: 70px;
+  top: -23px;
+  color: #fff7f4;
+  font-size: 42px;
+}
+
+.shake {
+  animation: shake .13s infinite;
+}
+
+.explode .gift-lid {
+  animation: lidFly .8s ease forwards;
+}
+
+.explode .gift-box {
+  animation: boxPop .6s ease forwards;
+}
+
+.final-text {
+  margin-top: 35px;
+  font-size: 22px;
+  color: #a77c88;
+  text-align: center;
+  opacity: 0;
+  transition: 1s;
+}
+
+.final-text.show {
+  opacity: 1;
+}
+
+.sparkle {
+  position: fixed;
+  pointer-events: none;
+  font-size: 22px;
+  animation: fireworks 1.8s ease-out forwards;
+  z-index: 10;
+}
+
+@keyframes appear {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+@keyframes pulse {
+  50% {opacity:.4;}
+}
+
+@keyframes unfold {
+  0% {transform:rotateX(70deg) scaleY(.1); opacity:0;}
+  100% {transform:rotateX(0) scaleY(1); opacity:1;}
+}
+
+@keyframes glow {
+  50% {box-shadow:0 0 20px #fff,0 0 40px #e6bfc9;}
+}
+
+@keyframes shake {
+  0% {transform:rotate(-3deg) translateX(-2px);}
+  50% {transform:rotate(3deg) translateX(2px);}
+  100% {transform:rotate(-3deg) translateX(-2px);}
+}
+
+@keyframes lidFly {
+  to {transform:translateY(-180px) rotate(-35deg); opacity:0;}
+}
+
+@keyframes boxPop {
+  to {transform:scale(1.3); opacity:.2;}
+}
+
+@keyframes fireworks {
+  0% {transform:translate(0,0) scale(.3); opacity:1;}
+  100% {transform:translate(var(--x),var(--y)) scale(1.6); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ЭКРАН 1 -->
+
+<section class="screen" id="first">
+  <div class="envelope-area">
+    <div class="envelope" id="envelope" onclick="openEnvelope()">
+      <div class="envelope-text">Для Незаменимой</div>
+      <div class="flap"></div>
+      <div class="seal">♡</div>
+    </div>
+  </div>
+  <div class="hint">НАЖМИ НА КОНВЕРТ</div>
+</section>
+
+<!-- ЭКРАН 2 -->
+
+<section class="screen hidden" id="letter">
+
+  <article class="paper">
+    <div class="paper-title">Моей дорогой Матушк 🤍</div>
+
+    <div class="message">Дал декъал йойл хьо, хьоме Матушк🫂🤍
+
+Дал иман, ислам долш хуьлийтил хьо, чтоб ты всегда была счастлива, никогда не грустила, чтобы у тебя было все прекрасно и чтобы ты почаще улыбалась, ведь улыбка - это сунна🤍
+
+Да, хоть мы и не так долго знакомы, но ты стала для меня родным человеком. Ты очень милая, хорошая, добрая, прям усюсюсю, так и хочется затискать. Я искренне рада, что мы познакомились с тобой, и что у меня такая прекрасная🥹🤍
+
+Ин Ша Аллахl, пусть в твоей жизни будет все только прекрасное, и чтобы каждый твой день будет наполнен счастьем и радостными моментами. Чтобы никогда не было грустных моментов, от которых хочется плакать, чтобы ты всегда оставалась моей самой любимой и прекрасной Матусик🤍
+
+Дал декъал йойл хьо, са уггар хазниг. Дал ирсе йах йойл хьо🤍</div>
+
+    <div class="signature">С любовью 🤍</div>
+  </article>
+
+  <button class="next-button" onclick="nextPage()">♡</button>
+</section>
+
+<!-- ЭКРАН 3 -->
+
+<section class="screen hidden" id="final">
+
+  <div class="gift" id="gift" onclick="openGift()">
+    <div class="gift-box"></div>
+    <div class="gift-lid"></div>
+  </div>
+
+  <div class="hint" id="giftHint">НАЖМИ НА КОРОБОЧКУ</div>
+
+  <div class="final-text" id="finalText">
+    Ты заслуживаешь всего самого прекрасного! 🤍
+  </div>
+</section>
+
+<script>
+let opened = false;
+let giftOpened = false;
+
+function openEnvelope() {
+  if(opened) return;
+  opened = true;
+
+  const envelope = document.getElementById("envelope");
+  envelope.classList.add("open");
+
+  setTimeout(() => {
+    document.getElementById("first").classList.add("hidden");
+    document.getElementById("letter").classList.remove("hidden");
+  }, 1300);
+}
+
+function nextPage() {
+  document.getElementById("letter").classList.add("hidden");
+  document.getElementById("final").classList.remove("hidden");
+}
+
+function openGift() {
+  if(giftOpened) return;
+  giftOpened = true;
+
+  const gift = document.getElementById("gift");
+
+  gift.classList.add("shake");
+
+  document.getElementById("giftHint").textContent = "ОЙ, ЧТО-ТО ПРОИСХОДИТ...";
+
+  setTimeout(() => {
+    gift.classList.remove("shake");
+    gift.classList.add("explode");
+
+    fireworks();
+
+    setTimeout(() => {
+      document.getElementById("finalText").classList.add("show");
+      document.getElementById("giftHint").textContent = "ДЛЯ ТЕБЯ 🤍";
+    }, 700);
+  }, 1700);
+}
+
+function fireworks() {
+  const symbols = ["✦","✧","♡","✨","✿","⋆","💗","🤍"];
+
+  for(let i=0; i<65; i++) {
+    const item = document.createElement("div");
+    item.className = "sparkle";
+    item.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+
+    item.style.left = "50%";
+    item.style.top = "48%";
+
+    const angle = Math.random()*Math.PI*2;
+    const distance = 80 + Math.random()*230;
+
+    item.style.setProperty("--x", Math.cos(angle)*distance+"px");
+    item.style.setProperty("--y", Math.sin(angle)*distance+"px");
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 2000);
+  }
+}
+</script>
+
+</body>
+</html>
